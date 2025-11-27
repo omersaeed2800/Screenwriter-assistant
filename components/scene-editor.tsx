@@ -94,7 +94,7 @@ export function SceneEditor({ scene, onUpdate, onToggleRightPanel, userLocation,
       console.log('sceneData.content length:', sceneData.content?.length || 0);
       console.log('===================================');
       
-      const response = await fetch("http://localhost:3001/api/generate-image", {
+      const response = await fetch("/api/generate-image", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -144,7 +144,7 @@ export function SceneEditor({ scene, onUpdate, onToggleRightPanel, userLocation,
         // If we have a generated image, search for similar locations
         if (scene.generatedImage) {
           try {
-            const response = await fetch("http://localhost:3001/api/find-similar-locations", {
+            const response = await fetch("/api/find-similar-locations", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -179,24 +179,6 @@ export function SceneEditor({ scene, onUpdate, onToggleRightPanel, userLocation,
           } catch (error: any) {
             console.error("Error finding similar locations:", error);
             alert(`Failed to find similar locations: ${error.message}`);
-          }
-        } else {
-          // Just send location to backend if no embedding yet
-          try {
-            const response = await fetch("http://localhost:3001/api/user-location", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ location }),
-            });
-            
-            if (!response.ok) {
-              const errorData = await response.json();
-              console.error("Failed to send location to backend:", errorData);
-            }
-          } catch (error) {
-            console.error("Error sending location to backend:", error);
           }
         }
         
