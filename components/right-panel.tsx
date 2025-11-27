@@ -27,13 +27,13 @@ interface RightPanelProps {
 
 export function RightPanel({ scene, userLocation, onUpdate }: RightPanelProps) {
   return (
-    <div className="w-96 border-l border-border bg-card flex flex-col overflow-hidden">
-      <div className="p-6 border-b border-border">
+    <div className="w-96 border-l border-border bg-card flex flex-col h-screen overflow-hidden">
+      <div className="p-6 border-b border-border flex-shrink-0">
         <h2 className="text-lg font-semibold text-foreground">Assets</h2>
         <p className="text-sm text-muted-foreground">Images and locations for {scene.title}</p>
       </div>
 
-      <ScrollArea className="flex-1">
+      <ScrollArea className="flex-1 min-h-0 overflow-auto">
         <div className="p-6 space-y-6">
           {scene.generatedImage && (
             <div className="space-y-2">

@@ -184,7 +184,6 @@ export function SceneEditor({ scene, onUpdate, onToggleRightPanel, userLocation,
         
         setIsGettingLocation(false);
         onToggleRightPanel();
-        alert(`Location found: ${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}`);
       },
       (error) => {
         console.error("Error getting location:", error);
